@@ -28,10 +28,7 @@ const HeroBanner = ({ featuredProducts }: HeroBannerProps) => {
             <h1 className="text-4xl font-bold leading-tight text-white md:text-5xl">
               A modern daily-shopping homepage inspired by Uzum Market.
             </h1>
-            <p className="mt-5 max-w-xl text-sm leading-7 text-slate-200 md:text-base">
-              Browse public DummyJSON products in a clean storefront with dynamic sections, promotional cards,
-              category discovery, and a cart that stays with you.
-            </p>
+         
 
             <div className="mt-6 flex flex-wrap gap-3">
               <Link

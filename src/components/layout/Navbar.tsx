@@ -36,7 +36,7 @@ const Navbar = () => {
                 <Sparkles className="h-5 w-5" />
               </div>
               <Link className="min-w-0" to="/">
-                <p className="font-display text-lg font-bold sm:text-xl">Market Flow</p>
+                <p className="font-display text-lg font-bold sm:text-xl">Eccomerce project</p>
                 <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">Daily deals</p>
               </Link>
             </div>
@@ -48,9 +48,7 @@ const Navbar = () => {
               <Link className="nav-link" to="/products">
                 Catalog
               </Link>
-              <Link className="nav-link" to="/#recommendations">
-                Recommendations
-              </Link>
+            
             </nav>
 
             <Link
@@ -84,10 +82,7 @@ const Navbar = () => {
               />
             </form>
 
-            <div className="hidden items-center gap-2 rounded-2xl bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900 md:flex">
-              <span className="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
-              New deals refreshed from DummyJSON
-            </div>
+            
           </div>
         </div>
       </div>
