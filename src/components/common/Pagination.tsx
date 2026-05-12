@@ -1,4 +1,6 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { t } from '../../lib/i18n';
+import { useLanguageStore } from '../../store/languageStore';
 
 interface PaginationProps {
   currentPage: number;
@@ -13,6 +15,8 @@ const getVisiblePages = (currentPage: number, totalPages: number) => {
 };
 
 const Pagination = ({ currentPage, totalPages, onPageChange }: PaginationProps) => {
+  const language = useLanguageStore((state) => state.language);
+
   if (totalPages <= 1) {
     return null;
   }
@@ -28,7 +32,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }: PaginationProps) 
         type="button"
       >
         <ChevronLeft className="h-4 w-4" />
-        Prev
+        {t(language, 'prev')}
       </button>
 
       {visiblePages.map((page) => (
@@ -52,7 +56,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }: PaginationProps) 
         onClick={() => onPageChange(currentPage + 1)}
         type="button"
       >
-        Next
+        {t(language, 'next')}
         <ChevronRight className="h-4 w-4" />
       </button>
     </div>

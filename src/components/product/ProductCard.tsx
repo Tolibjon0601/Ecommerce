@@ -1,7 +1,10 @@
 import { Heart, ShoppingCart, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { t } from '../../lib/i18n';
 import { formatPrice, formatRating, getDiscountedPrice } from '../../lib/format';
 import { useCartStore } from '../../store/cartStore';
+import { useLanguageStore } from '../../store/languageStore';
+import { useWishlistStore } from '../../store/wishlistStore';
 import { Product } from '../../types/product';
 
 interface ProductCardProps {
@@ -10,7 +13,10 @@ interface ProductCardProps {
 }
 
 const ProductCard = ({ product, compact = false }: ProductCardProps) => {
+  const language = useLanguageStore((state) => state.language);
   const addItem = useCartStore((state) => state.addItem);
+  const toggleWishlist = useWishlistStore((state) => state.toggleItem);
+  const isSaved = useWishlistStore((state) => state.isSaved(product.id));
   const quantityInCart = useCartStore(
     (state) => state.items.find((item) => item.id === product.id)?.quantity ?? 0,
   );
@@ -32,11 +38,14 @@ const ProductCard = ({ product, compact = false }: ProductCardProps) => {
           -{Math.round(product.discountPercentage)}%
         </div>
         <button
-          aria-label="Save for later"
-          className="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-slate-500 shadow-sm transition hover:text-rose-500"
+          aria-label={isSaved ? t(language, 'removeFromWishlist') : t(language, 'saveForLater')}
+          className={`absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 shadow-sm transition hover:text-rose-500 ${
+            isSaved ? 'text-rose-500' : 'text-slate-500'
+          }`}
+          onClick={() => toggleWishlist(product)}
           type="button"
         >
-          <Heart className="h-4 w-4" />
+          <Heart className={`h-4 w-4 ${isSaved ? 'fill-current' : ''}`} />
         </button>
       </div>
 
@@ -68,11 +77,11 @@ const ProductCard = ({ product, compact = false }: ProductCardProps) => {
             type="button"
           >
             <ShoppingCart className="h-4 w-4" />
-            Add to cart
+            {t(language, 'addToCart')}
           </button>
           {quantityInCart > 0 ? (
             <span className="rounded-full bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-700">
-              In cart: {quantityInCart}
+              {t(language, 'inCart')}: {quantityInCart}
             </span>
           ) : null}
         </div>

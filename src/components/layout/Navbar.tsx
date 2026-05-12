@@ -1,11 +1,18 @@
-import { Menu, Search, ShoppingCart, Sparkles } from 'lucide-react';
+import { Heart, Languages, Menu, Search, ShoppingCart, Sparkles } from 'lucide-react';
 import { FormEvent, useEffect } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { t } from '../../lib/i18n';
 import { selectCartCount, useCartStore } from '../../store/cartStore';
 import { useCatalogStore } from '../../store/catalogStore';
+import { useLanguageStore } from '../../store/languageStore';
+import { useWishlistStore } from '../../store/wishlistStore';
+
 
 const Navbar = () => {
+  const language = useLanguageStore((state) => state.language);
+  const toggleLanguage = useLanguageStore((state) => state.toggleLanguage);
   const cartCount = useCartStore(selectCartCount);
+  const wishlistCount = useWishlistStore((state) => state.items.length);
   const search = useCatalogStore((state) => state.search);
   const setSearch = useCatalogStore((state) => state.setSearch);
   const navigate = useNavigate();
@@ -36,31 +43,50 @@ const Navbar = () => {
                 <Sparkles className="h-5 w-5" />
               </div>
               <Link className="min-w-0" to="/">
-                <p className="font-display text-lg font-bold sm:text-xl">Eccomerce project</p>
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">Daily deals</p>
+                <p className="font-display text-lg font-bold sm:text-xl">{t(language, 'brandName')}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-500">{t(language, 'dailyDeals')}</p>
               </Link>
             </div>
 
             <nav className="hidden items-center gap-5 lg:flex">
               <Link className="nav-link" to="/">
-                Home
+                {t(language, 'home')}
               </Link>
               <Link className="nav-link" to="/products">
-                Catalog
+                {t(language, 'catalog')}
               </Link>
-            
+              <Link className="nav-link" to="/wishlist">
+                {t(language, 'wishlist')}
+              </Link>
             </nav>
 
-            <Link
-              className="inline-flex items-center gap-3 rounded-full bg-slate-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800"
-              to="/cart"
-            >
-              <ShoppingCart className="h-4 w-4" />
-              Cart
-              <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-white/15 px-2 py-1 text-xs">
-                {cartCount}
-              </span>
-            </Link>
+            <div className="flex items-center gap-2">
+              <button
+                className="inline-flex h-10 items-center gap-2 rounded-full border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 transition hover:border-amber-300"
+                onClick={toggleLanguage}
+                type="button"
+              >
+                <Languages className="h-4 w-4" />
+                {language.toUpperCase()}
+              </button>
+              <Link
+                className="hidden h-10 items-center gap-2 rounded-full border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 transition hover:border-rose-300 sm:inline-flex"
+                to="/wishlist"
+              >
+                <Heart className="h-4 w-4" />
+                {wishlistCount}
+              </Link>
+              <Link
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-slate-950 px-4 text-sm font-semibold text-white transition hover:bg-slate-800"
+                to="/cart"
+              >
+                <ShoppingCart className="h-4 w-4" />
+                {t(language, 'cart')}
+                <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-white/15 px-2 py-1 text-xs">
+                  {cartCount}
+                </span>
+              </Link>
+            </div>
           </div>
 
           <div className="flex flex-col gap-3 px-4 py-4 md:flex-row md:items-center md:px-6">
@@ -69,7 +95,7 @@ const Navbar = () => {
               to="/products"
             >
               <Menu className="h-4 w-4" />
-              Categories
+              {t(language, 'categories')}
             </Link>
 
             <form className="relative flex-1" onSubmit={handleSubmit}>
@@ -77,7 +103,7 @@ const Navbar = () => {
               <input
                 className="w-full rounded-[22px] border border-slate-200 bg-white px-12 py-3 text-sm font-medium text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-orange-300 focus:ring-4 focus:ring-orange-100"
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search for phones, beauty, furniture..."
+                placeholder={t(language, 'searchPlaceholder')}
                 value={search}
               />
             </form>

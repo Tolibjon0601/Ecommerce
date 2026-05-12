@@ -2,9 +2,12 @@ import { Minus, Plus, Trash2 } from 'lucide-react';
 import EmptyState from '../components/common/EmptyState';
 import CartSummary from '../components/cart/CartSummary';
 import { formatPrice, getDiscountedPrice } from '../lib/format';
+import { t } from '../lib/i18n';
 import { selectCartCount, selectCartSubtotal, useCartStore } from '../store/cartStore';
+import { useLanguageStore } from '../store/languageStore';
 
 const CartPage = () => {
+  const language = useLanguageStore((state) => state.language);
   const items = useCartStore((state) => state.items);
   const setQuantity = useCartStore((state) => state.setQuantity);
   const removeItem = useCartStore((state) => state.removeItem);
@@ -16,10 +19,10 @@ const CartPage = () => {
     return (
       <div className="section-shell">
         <EmptyState
-          actionLabel="Start shopping"
+          actionLabel={t(language, 'startShopping')}
           actionTo="/products"
-          description="Your cart is empty right now. Explore the catalog and add a few products to continue."
-          title="No items in cart"
+          description={t(language, 'noCartDescription')}
+          title={t(language, 'noCartTitle')}
         />
       </div>
     );
@@ -29,10 +32,10 @@ const CartPage = () => {
     <section className="section-shell">
       <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.24em] text-amber-600">Cart</p>
-          <h1 className="page-title mt-2">Review your basket</h1>
+          <p className="text-xs font-bold uppercase tracking-[0.24em] text-amber-600">{t(language, 'cart')}</p>
+          <h1 className="page-title mt-2">{t(language, 'reviewBasket')}</h1>
           <p className="mt-3 text-sm leading-6 text-slate-600">
-            Adjust quantities, remove products, and keep your cart synced in localStorage.
+            {t(language, 'cartDescription')}
           </p>
         </div>
 
@@ -41,7 +44,7 @@ const CartPage = () => {
           onClick={clearCart}
           type="button"
         >
-          Clear cart
+          {t(language, 'clearCart')}
         </button>
       </div>
 

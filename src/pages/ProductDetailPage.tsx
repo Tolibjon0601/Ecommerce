@@ -6,11 +6,14 @@ import SectionHeader from '../components/common/SectionHeader';
 import ProductRail from '../components/product/ProductRail';
 import ProductGallery from '../components/product/ProductGallery';
 import { formatCategoryName, formatPrice, formatRating, getDiscountedPrice } from '../lib/format';
+import { t } from '../lib/i18n';
 import { fetchProductById, fetchProductsByCategory } from '../services/api';
 import { useCartStore } from '../store/cartStore';
+import { useLanguageStore } from '../store/languageStore';
 import { Product } from '../types/product';
 
 const ProductDetailPage = () => {
+  const language = useLanguageStore((state) => state.language);
   const { productId } = useParams();
   const numericProductId = Number(productId);
   const addItem = useCartStore((state) => state.addItem);
@@ -142,7 +145,7 @@ const ProductDetailPage = () => {
                 type="button"
               >
                 <ShoppingCart className="h-4 w-4" />
-                Add to cart
+                {t(language, 'addToCart')}
               </button>
 
               {quantityInCart > 0 ? (

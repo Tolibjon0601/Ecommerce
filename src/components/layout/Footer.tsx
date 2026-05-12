@@ -1,30 +1,37 @@
 import { Link } from 'react-router-dom';
+import { t } from '../../lib/i18n';
+import { useLanguageStore } from '../../store/languageStore';
 
 const Footer = () => {
+  const language = useLanguageStore((state) => state.language);
+
   return (
     <footer className="section-shell pb-4 pt-10">
       <div className="glass-panel px-6 py-8 md:px-8">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-xl">
             <p className="mb-2 text-sm font-semibold uppercase tracking-[0.24em] text-amber-600">
-            Ecommerce project
+              {t(language, 'brandName')}
             </p>
-            <h2 className="text-2xl font-bold">Fast shopping flows, bold visuals, zero login friction.</h2>
+            <h2 className="text-2xl font-bold">{t(language, 'footerHeadline')}</h2>
         
           </div>
 
           <div className="flex flex-wrap items-center gap-4 text-sm font-semibold text-slate-600">
             <Link className="nav-link" to="/">
-              Home
+              {t(language, 'home')}
             </Link>
             <Link className="nav-link" to="/products">
-              Catalog
+              {t(language, 'catalog')}
+            </Link>
+            <Link className="nav-link" to="/wishlist">
+              {t(language, 'wishlist')}
             </Link>
             <Link className="nav-link" to="/cart">
-              Cart
+              {t(language, 'cart')}
             </Link>
             <a className="nav-link" href="https://dummyjson.com/products" rel="noreferrer" target="_blank">
-              API Source
+              {t(language, 'apiSource')}
             </a>
           </div>
         </div>
